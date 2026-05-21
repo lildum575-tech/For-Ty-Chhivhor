@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ty Chhivhor(HOR HOR) 🌸</title>
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --primary-pink: #ffb3c1;
+            --accent-pink: #ff4d6d;
+            --text-dark: #590d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background falling petals animation */
+        .petal {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, #fff, #ffccd5);
+            border-radius: 0 70% 40% 70%;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container styling */
+        .main-container {
+            max-width: 600px;
+            width: 90%;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 179, 193, 0.3);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .subtitle {
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Custom Music Player Controls */
+        .music-box {
+            background: #ffe5ec;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #ffccd5;
+        }
+
+        .music-info {
+            text-align: left;
+        }
+
+        .track-name {
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .artist {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .play-btn {
+            background: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .play-btn:hover {
+            background: #ff758f;
+            transform: scale(1.05);
+        }
+
+        /* Lily Interaction Area */
+        .interactive-area {
+            position: relative;
+            height: 220px;
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* SVG Lily Icon Button */
+        .lily-button {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(255, 77, 109, 0.2));
+        }
+
+        .lily-button:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            margin-top: -1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Love Letter Overlay Container */
+        .letter-container {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent-pink);
+            text-align: left;
+            animation: fadeIn 0.6s ease forwards;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter-text {
+            line-height: 1.6;
+            font-size: 1rem;
+            white-space: pre-line;
+        }
+
+        .letter-photo {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="petal-container"></div>
+
+    <div class="main-container">
+        <h1>For Ty Chhivhor(HOR HOR) 🌸</h1>
+        <p class="subtitle">Press mk babe favorite song hor brab.(KOM PLEX PRESS LILY PHG KHERNH RBOS PISES).</p>
+
+        <div class="music-box">
+            <div class="music-info">
+                <div class="track-name">Risk It All</div>
+                <div class="artist">Bruno Mars</div>
+            </div>
+            <audio id="bg-music" loop>
+                <source src="bruno.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-btn" id="music-toggle" onclick="toggleMusic()">🎵 Play</button>
+        </div>
+
+        <div class="interactive-area">
+            <svg class="lily-button" onclick="revealNextLetter()" width="160" height="160" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 60 C50 85 45 95 45 100" stroke="#70e000" stroke-width="4" stroke-linecap="round"/>
+                <path d="M48 75 C35 75 30 65 25 70 C30 80 40 80 48 77" fill="#70e000"/>
+                <path d="M50 80 C65 80 70 70 75 75 C70 85 60 85 50 82" fill="#70e000"/>
+                <path d="M50 60 C25 50 15 25 35 15 C45 25 48 45 50 60Z" fill="#ffccd5"/>
+                <path d="M50 60 C75 50 85 25 65 15 C55 25 52 45 50 60Z" fill="#ffccd5"/>
+                <path d="M50 60 C50 20 40 5 50 0 C60 5 50 20 50 60Z" fill="#ffb3c1"/>
+                <path d="M50 60 C30 65 10 45 25 35 C35 45 45 55 50 60Z" fill="#fff0f3"/>
+                <path d="M50 60 C70 65 90 45 75 35 C65 45 55 55 50 60Z" fill="#fff0f3"/>
+                <path d="M50 60 C35 70 30 85 50 90 C70 85 65 70 50 60Z" fill="#ffa6c9"/>
+                <path d="M50 55 Q45 40 40 38" stroke="#ff4d6d" stroke-width="1.5" fill="none"/>
+                <circle cx="40" cy="38" r="2" fill="#ffb3c1"/>
+                <path d="M50 55 Q50 38 50 35" stroke="#ff4d6d" stroke-width="1.5" fill="none"/>
+                <circle cx="50" cy="35" r="2" fill="#ffb3c1"/>
+                <path d="M50 55 Q55 40 60 38" stroke="#ff4d6d" stroke-width="1.5" fill="none"/>
+                <circle cx="60" cy="38" r="2" fill="#ffb3c1"/>
+            </svg>
+        </div>
+        <div class="hint">Click the lily flower to read a message</div>
+
+        <div class="letter-container" id="letter-box">
+            <p class="letter-text" id="letter-content"></p>
+            <img id="memory-photo" class="letter-photo" src="" alt="Our Memory">
+        </div>
+    </div>
+
+    <script>
+        // Array of objects matching custom texts to specific image parameters
+       const loveLetters = [
+    {
+        text: "Mer lerng cute neak, pi na ke tha ot sart but for me hor hor sart mg. 🌸",
+        image: "cafe.jpeg"
+    },
+    {
+        text: "Sart khlang khlang neakk, Slanh mg ahhhhhh.",
+        image: "car.jpeg"
+    },
+    {
+        text: "Favorite picture,Sl style terk muk eyes nose mouth hair EVERYTHING babeee",
+        image: "motor.jpeg"
+    },
+    {
+        text: "LOVE YOU SO MUCH BABEE,mix dea pin ng sl vinh ot?",
+        image: null
+    }
+];
+
+        let currentLetterIdx = 0;
+
+        // Reveals or rotates messages inside the letter component
+        function revealNextLetter() {
+            const letterBox = document.getElementById('letter-box');
+            const letterContent = document.getElementById('letter-content');
+            const photoElement = document.getElementById('memory-photo');
+            
+            const currentData = loveLetters[currentLetterIdx];
+            
+            letterBox.style.display = 'block';
+            letterContent.innerText = currentData.text;
+            
+            // Dynamic image injection logic
+            if (currentData.image) {
+                photoElement.src = currentData.image;
+                photoElement.style.display = 'block';
+            } else {
+                photoElement.style.display = 'none';
+                photoElement.src = "";
+            }
+            
+            currentLetterIdx = (currentLetterIdx + 1) % loveLetters.length;
+        }
+
+        // Custom Music Player Audio Control
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-toggle');
+            
+            if (music.paused) {
+                music.play().catch(e => console.log("Audio play blocked by browser settings until user interacts."));
+                btn.innerText = "⏸️ Pause";
+                btn.style.background = "#ff758f";
+            } else {
+                music.pause();
+                btn.innerText = "🎵 Play";
+                btn.style.background = "#ff4d6d";
+            }
+        }
+
+        // Generates organic falling lily petals in background
+        function createPetals() {
+            const container = document.getElementById('petal-container');
+            if (!container) return; 
+            
+            const petalCount = 25;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Randomize positions, scale and speeds
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.width = Math.random() * 15 + 10 + 'px';
+                petal.style.height = Math.random() * 15 + 10 + 'px';
+                petal.style.animationDuration = Math.random() * 6 + 6 + 's';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                
+                container.appendChild(petal);
+            }
+        }
+
+        // Run petal generator once document components completely initialize
+        document.addEventListener('DOMContentLoaded', createPetals);
+    </script>
+</body>
+</html>
